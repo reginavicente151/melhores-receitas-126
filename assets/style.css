@@ -194,3 +194,15 @@ h1,h2,h3{font-family:var(--serif);line-height:1.08;text-wrap:balance;margin:0;co
 .ebook-promo .btn{background:var(--caramel);color:#fff;border-color:var(--caramel)}
 .ebook-promo .preco{display:inline-block;margin-left:12px;font-weight:700;color:var(--gold)}
 @media (max-width:560px){.ebook-promo{grid-template-columns:1fr;text-align:center}.ebook-promo img{width:130px;margin:0 auto}.ebook-promo .preco{display:block;margin:10px 0 0}}
+.ebook-natal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;background:radial-gradient(120% 140% at 20% 0%,#a8202b,#600a12);color:#fbefdf;border-radius:var(--radius);padding:26px 30px;margin:28px 0;position:relative;overflow:hidden}
+.ebook-natal::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#e2b260 1.5px,transparent 2px) 0 0/46px 46px;opacity:.35;pointer-events:none}
+.ebook-natal>*{position:relative}
+.ebook-natal img{width:200px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.ebook-natal .eyebrow{color:#e2b260}
+.ebook-natal h2,.ebook-natal h3{color:#fbefdf;font-size:clamp(25px,3.4vw,34px);margin:6px 0 8px}
+.ebook-natal h2 em,.ebook-natal h3 em{color:#e2b260}
+.ebook-natal p{margin:0 0 12px;color:#f6e3cf}
+.ebook-natal .dica{font-size:15px;opacity:.9}
+.ebook-natal .btn{background:#fbefdf;color:#8f1520;border-color:#fbefdf}
+.ebook-natal .preco{display:inline-block;margin-left:12px;font-weight:700;color:#e2b260}
+@media (max-width:560px){.ebook-natal{grid-template-columns:1fr;text-align:center}.ebook-natal img{width:170px;margin:0 auto}.ebook-natal .preco{display:block;margin:10px 0 0}}
