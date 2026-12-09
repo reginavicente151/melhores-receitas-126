@@ -36,6 +36,8 @@ img{max-width:100%;display:block}
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:50px;margin-bottom:14px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Playfair Display",serif}
+.go{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:999px;font-size:19px}
+.go:hover{background:var(--rose-d)}
 footer{text-align:center;font-size:14px;color:#9b8172;padding:30px 20px 40px}
 </style>
 </head>
@@ -50,8 +52,7 @@ footer{text-align:center;font-size:14px;color:#9b8172;padding:30px 20px 40px}
 <img class="kit" src="img/kit.webp" alt="Capa do Kit Marca Pronta com etiquetas, tags, cartões e posts" width="900" height="900">
 </section>
 
-<!-- BOTÃO DA KIWIFY (1) -->
-<div class="buy" id="comprar1"></div>
+<div class="buy"><a class="go" href="#comprar">Quero a minha marca pronta</a></div>
 
 <section class="box">
 <h2>O que vem no kit</h2>
@@ -92,8 +93,12 @@ footer{text-align:center;font-size:14px;color:#9b8172;padding:30px 20px 40px}
 <p class="note">só nesta página · pagamento com 1 clique, no mesmo cartão da sua compra</p>
 </section>
 
-<!-- BOTÃO DA KIWIFY (2) -->
-<div class="buy" id="comprar2"></div>
+<div class="buy" id="comprar">
+<div id="kiwify-upsell-fVzP5vm" data-upsell-url="" data-downsell-url="" style="--kiwify-upsell-accept-bg:#b5585c;--kiwify-upsell-accept-color:#FFFFFF">
+          <button id="kiwify-upsell-trigger-fVzP5vm">Sim, quero a minha marca pronta!</button>
+          <div id="kiwify-upsell-cancel-trigger-fVzP5vm">Não, obrigada. Prefiro criar tudo sozinha.</div>
+        </div><script src="https://snippets.kiwify.com/upsell-v2/upsell.min.js"></script>
+</div>
 </main>
 
 <footer>Kit Marca Pronta · @melhores.receitas126 · Pagamento processado pela Kiwify.<br>As imagens mostram o nome "Doces da Ana" apenas como exemplo.</footer>
