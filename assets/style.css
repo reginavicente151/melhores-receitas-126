@@ -184,3 +184,13 @@ h1,h2,h3{font-family:var(--serif);line-height:1.08;text-wrap:balance;margin:0;co
 .produto h3{font-size:24px}
 .produto p{margin:0;color:var(--muted)}
 @media (max-width:620px){.produto{grid-template-columns:1fr}}
+
+/* e-book Fábrica de Brigadeiros */
+.ebook-promo{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;background:var(--choc);color:var(--choc-ink);border-radius:var(--radius);padding:24px 26px;margin:28px 0;text-decoration:none}
+.ebook-promo img{width:150px;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.ebook-promo .eyebrow{color:var(--gold)}
+.ebook-promo h2,.ebook-promo h3{color:var(--choc-ink);font-size:clamp(24px,3.2vw,32px);margin:6px 0 8px}
+.ebook-promo p{margin:0 0 14px;color:color-mix(in srgb,var(--choc-ink) 85%,transparent)}
+.ebook-promo .btn{background:var(--caramel);color:#fff;border-color:var(--caramel)}
+.ebook-promo .preco{display:inline-block;margin-left:12px;font-weight:700;color:var(--gold)}
+@media (max-width:560px){.ebook-promo{grid-template-columns:1fr;text-align:center}.ebook-promo img{width:130px;margin:0 auto}.ebook-promo .preco{display:block;margin:10px 0 0}}
