@@ -71,6 +71,7 @@ p{margin:0 0 1em}img{max-width:100%;display:block}
 .price .por{font-family:Fraunces,serif;font-weight:800;font-size:clamp(56px,10vw,80px);line-height:1;color:var(--acc2);white-space:nowrap}
 .price .por small{font-size:.4em}
 .clock{display:flex;justify-content:center;gap:10px;margin:0 0 20px}
+.clock[hidden]{display:none}
 .clock div{background:var(--choc);color:#fbefdf;border-radius:10px;padding:8px 0;width:68px;text-align:center;font-size:12px}
 .clock b{display:block;font-family:Fraunces,serif;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
 .pay{font-size:14px;color:var(--soft);text-align:center;margin-top:14px}
@@ -93,7 +94,7 @@ footer{padding:30px 18px;text-align:center;font-size:14px;color:var(--soft)}
 </head>
 <body>
 
-<div class="top" id="topbar"><span class="christmas-only">Preço de Natal: R$ 27 só até 20/12. Termina em <b id="tclock">--</b></span><span class="after-only" hidden>Método Fábrica de Brigadeiros</span></div>
+<div class="top" id="topbar"><span class="christmas-only">Preço de Natal: R$ 27 só até 20/12<b id="tclock"></b></span><span class="after-only" hidden>Método Fábrica de Brigadeiros</span></div>
 
 <header class="band">
   <div class="wrap hero">
@@ -209,12 +210,11 @@ footer{padding:30px 18px;text-align:center;font-size:14px;color:var(--soft)}
       <div class="por" id="por"><small>R$</small> 27</div>
       <div class="soft" style="font-size:15px">pagamento único · acesso imediato</div>
     </div>
-    <div class="clock christmas-only" aria-label="Tempo até o fim do preço de Natal">
+    <div class="clock christmas-only" id="clock" hidden aria-label="Tempo até o fim do preço de Natal">
       <div><b id="cd">00</b>dias</div><div><b id="ch">00</b>horas</div><div><b id="cm">00</b>min</div><div><b id="cs">00</b>seg</div>
     </div>
     <p class="c christmas-only" style="font-size:15px;color:var(--soft)">Dia 21/12 o preço volta para R$ 47 e o bônus de Natal sai da oferta.</p>
-    <div class="c"><a class="btn big buy" href="#">Quero o Método por R$ 27</a></div>
-    <div class="note" id="note">Prévia: aqui vai o link do seu checkout da Kiwify.</div>
+    <div class="c"><a class="btn big buy" href="https://pay.kiwify.com.br/XAGBFYK">Quero o Método por R$ 27</a></div>
     <p class="pay">Pix, cartão ou boleto · compra segura pela Kiwify</p>
   </div>
 </section>
@@ -273,7 +273,7 @@ footer{padding:30px 18px;text-align:center;font-size:14px;color:var(--soft)}
   <div class="narrow c">
     <h2>Sua fábrica de brigadeiros pode começar esta semana</h2>
     <p class="soft">Receitas, ponto, embalagem, preço e um plano de 7 dias. Tudo por menos do que uma caixa de brigadeiros gourmet.</p>
-    <a class="btn big buy" href="#">Quero começar agora</a>
+    <a class="btn big buy" href="https://pay.kiwify.com.br/XAGBFYK">Quero começar agora</a>
     <p class="soft christmas-only" style="font-size:15px;margin-top:16px">R$ 27 até 20/12 · garantia de 7 dias</p>
   </div>
 </section>
@@ -287,10 +287,7 @@ footer{padding:30px 18px;text-align:center;font-size:14px;color:var(--soft)}
   const FIM = new Date("2026-12-20T23:59:59-03:00").getTime();
   const pad = n => String(n).padStart(2, "0");
   const $ = id => document.getElementById(id);
-  for (const b of document.querySelectorAll(".buy")) {
-    if (CHECKOUT) b.href = CHECKOUT;
-    else b.addEventListener("click", e => { e.preventDefault(); $("note").style.display = "block"; $("note").scrollIntoView({block: "center"}); });
-  }
+  for (const b of document.querySelectorAll(".buy")) b.href = CHECKOUT;
   function tick() {
     const left = FIM - Date.now();
     if (left <= 0) {
@@ -302,8 +299,9 @@ footer{padding:30px 18px;text-align:center;font-size:14px;color:var(--soft)}
       return;
     }
     const s = Math.floor(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    $("clock").hidden = false;
     $("cd").textContent = pad(d); $("ch").textContent = pad(h); $("cm").textContent = pad(m); $("cs").textContent = pad(sec);
-    $("tclock").textContent = (d ? d + "d " : "") + pad(h) + ":" + pad(m) + ":" + pad(sec);
+    $("tclock").textContent = ". Faltam " + (d ? d + "d " : "") + pad(h) + ":" + pad(m) + ":" + pad(sec);
     setTimeout(tick, 1000);
   }
   tick();
